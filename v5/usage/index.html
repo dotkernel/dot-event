@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="description" content="Dotkernel's event manager package">
+        
+        
+
+        
+        
+            
+        
+        <meta name="docsearch:version" content="5.0.0,latest">
+        <meta name="docsearch:language" content="en">
+        <meta name="docsearch:component" content="dot-event">
+
+        <meta property="og:title"        content="Dotkernel Documentation"/>
+        <meta property="og:description"  content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta property="og:image"        content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+        <meta property="og:type"         content="website"/>
+        <meta property="og:site_name"    content="Dotkernel Documentation"/>
+        <meta property="og:url"          content="https://docs.dotkernel.org/"/>
+        <meta property="og:locale"       content="en_US"/>
+        <meta name="twitter:card"        content="summary_large_image"/>
+        <meta name="twitter:site"        content="@dotkernel"/>
+        <meta name="twitter:title"       content="Dotkernel Documentation"/>
+        <meta name="twitter:description" content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta name="twitter:image"       content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+
+        
+        <link rel="canonical" href="https://docs.dotkernel.org/dot-event/v5/usage/">
+        
+        <link rel="shortcut icon" href="https://docs.dotkernel.org/img/dk_docs_favicon_white.svg">
+
+        <title>Usage - dot-event - Dotkernel Documentation</title>
+
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/bootstrap.css">
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/docs.css">
+        <script src="https://docs.dotkernel.org/js/bootstrap.js" defer></script>
+        <script src="https://docs.dotkernel.org/js/docs.js" defer></script>
+        <script src="https://docs.dotkernel.org/js/scripts.js" defer></script>
+    </head>
+    <body data-bs-spy="scroll" data-bs-target=".toc" data-bs-offset="100">
+
+        
+        <nav class="navbar navbar-expand-lg dk-docs-nav py-2" data-bs-theme="dark">
+    <div class="container-fluid dk-docs-nav__inner">
+        <a class="navbar-brand dk-docs-nav__brand" href="https://docs.dotkernel.org/">
+            <img alt="Dotkernel" class="d-inline-block align-text-top" height="28"
+                 src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" width="152"/>
+        </a>
+
+        <ul class="dk-docs-nav__projects list-unstyled d-none d-lg-flex align-items-center mb-0">
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            </li>
+            
+            <li class="dk-docs-nav__projects-item--active">
+                <a href="https://docs.dotkernel.org/packages/">Packages</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/development/">Development</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            </li>
+            
+        </ul>
+
+        <div class="flex-grow-1"></div>
+
+        <a href="#" class="dk-docs-nav__search d-none d-md-flex align-items-center" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Open search">
+            <i class="bi bi-search"></i>
+            <span>Search docs</span>
+            <span class="dk-docs-nav__search-key">/</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse flex-grow-0" id="navbarText">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 dk-docs-nav__projects dk-docs-nav__projects--collapsed d-lg-none">
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+                </li>
+                
+                <li class="dk-docs-nav__projects-item--active">
+                    <a href="https://docs.dotkernel.org/packages/">Packages</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/development/">Development</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+                </li>
+                
+            </ul>
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-white" href="https://github.com/dotkernel/dot-event" title="Go to dot-event repository" target="_blank">
+                        <i class="bi bi-github"></i>
+                        GitHub
+                    </a>
+                </li>
+                <li class="nav-item">
+                    
+    
+    <div class="version-selector">
+        <div class="btn-group">
+            <button type="button" class="btn dropdown-toggle bg-light" data-bs-toggle="dropdown" data-bs-display="static" aria-haspopup="true" aria-expanded="false" id="version-selector-dropdown">
+                
+                    v5
+                
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="version-selector-dropdown">
+                
+                
+                <a href="../overview/" class="dropdown-item active">
+                    
+                        v5 (latest)
+                    
+                </a>
+                
+                
+                
+                <a href="../../v4/overview/" class="dropdown-item">
+                    
+                        v4
+                    
+                </a>
+                
+                
+            </div>
+        </div>
+    </div>
+    
+
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+        
+        <div class="container-fluid docs-shell">
+            <div class="row gx-0">
+                <div class="col-lg-3 col-xl-2 right_sidebar">
+                    
+                    
+    <div class="subnavigation hidden-print">
+<!--        <h4 class="subnavigation__title">-->
+<!--            <a href="../..">dot-event</a>-->
+<!--        </h4>-->
+
+        <h5 class="subnavigation__title">Table of Contents</h5>
+
+        <ul class="subnavigation__list">
+            
+
+                
+                
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../overview/" class="subnavigation__link">Overview</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../installation/" class="subnavigation__link">Installation</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../configuration/" class="subnavigation__link">Configuration</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item subnavigation__list-item--active">
+    <a href="./" class="subnavigation__link">Usage</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../upgrade/" class="subnavigation__link">Upgrading from v4</a>
+</li>
+
+                    
+                
+            
+
+                
+                
+
+                    
+                    
+                
+            
+        </ul>
+    </div>
+
+                    
+                </div>
+                <div class="col-lg-9 col-xl-8 main_docs">
+                    
+                    <nav aria-label="breadcrumb" class="nav_breadcrumb">
+    <ol class="breadcrumb">
+        
+            <li class="breadcrumb-item"><a href="https://docs.dotkernel.org/">Overview</a></li>
+            
+
+            
+                <li class="breadcrumb-item"><a href="../..">dot-event</a></li>
+
+                
+                    
+                        
+                        
+                    
+                
+
+                <li class="breadcrumb-item active" aria-current="page">Usage</li>
+            
+        
+    </ol>
+</nav>
+
+                    
+                    
+
+
+
+
+    
+    
+
+    
+    
+        
+        
+            
+        
+        
+        <div class="md-actions-bar">
+            <div class="md-actions">
+                <button type="button" class="md-actions-toggle" aria-haspopup="true" aria-expanded="false"
+                        onclick="toggleMdActionsMenu(this)">
+                    <span class="md-actions-toggle-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/></svg>
+                        <span>Copy Page</span>
+                    </span>
+                    <span class="md-actions-toggle-chev">
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="md-actions-menu" role="menu">
+                    <button type="button" class="md-actions-item" role="menuitem" data-copy-url="../usage.md"
+                            onclick="copyMarkdownPage(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span class="label">Copy Page (as Markdown)</span>
+                    </button>
+                    <a href="../usage.md" target="_blank" rel="alternate noopener noreferrer" type="text/markdown"
+                       class="md-actions-item" role="menuitem" title="View the Markdown source of this page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/><path d="M8 15h8M8 11h4"/></svg>
+                        <span class="label">View as Markdown</span>
+                    </a>
+                    <a href="https://claude.ai/new?q=Read%20from%20https%3A//docs.dotkernel.org/dot-event/v5/usage.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener noreferrer"
+                       class="md-actions-item" role="menuitem" title="Open this page in Claude">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+                        <span class="label">Open in Claude</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    
+
+    <h1 id="usage">Usage</h1>
+<p>This tutorial explores various examples of dot-event usages.</p>
+<p>To start using events, you will need the following things:</p>
+<ul>
+<li>An <strong>Event</strong></li>
+<li>One or more <strong>listeners</strong> that will be registered in the application config</li>
+<li>An instance of <strong>EventManager</strong> from the <strong>container</strong> so you can trigger the events</li>
+</ul>
+<p>The listeners need to be registered in your application's config (for example in your own module's <code>ConfigProvider</code>), under the <code>dot-event</code> key.</p>
+<h2 id="example">Example</h2>
+<p>The below example will implement an event for update users.</p>
+<p>Events should extend <code>Dot\Event\Event</code>:</p>
+<pre class="highlight"><code class="language-php">use Dot\Event\Event;
+
+class UserEvent extends Event
+{
+    public const EVENTS_PRE_UPDATE = 'pre.update.user';
+    public const EVENTS_POST_UPDATE = 'post.update.user';
+}</code></pre>
+<p>We use the concept of listener aggregates because with this approach in a single class we can listen to multiple events.
+If you pay attention, in the above event we have two events <code>pre.update.user</code> and <code>post.update.user</code>.</p>
+<p>Every listener needs to implement <code>Dot\Event\DotEventListenerInterface</code>.
+The interface extends <code>Laminas\EventManager\ListenerAggregateInterface</code>, so it requires two methods: <code>attach()</code> and <code>detach()</code>.</p>
+<p>In the examples below, <code>User</code> and <code>Logger</code> stand for your own classes.</p>
+<pre class="highlight"><code class="language-php">use Dot\Event\DotEventListenerInterface;
+use Laminas\EventManager\EventManagerInterface;
+use Laminas\EventManager\ListenerAggregateTrait;
+
+class UserEventListener implements DotEventListenerInterface
+{
+    use ListenerAggregateTrait;
+
+    #[Dot\AnnotatedServices\Attribute\Inject(Logger::class)]
+    public function __construct(private Logger $logger)
+    {
+    }
+
+    public function attach(EventManagerInterface $events, $priority = 1): void
+    {
+        $this-&gt;listeners[] = $events-&gt;attach(UserEvent::EVENTS_PRE_UPDATE, [$this, 'onUserPreUpdated']);
+        $this-&gt;listeners[] = $events-&gt;attach(UserEvent::EVENTS_POST_UPDATE, [$this, 'onUserPostUpdate']);
+    }
+
+    public function onUserPreUpdated(UserEvent $event)
+    {
+        $this-&gt;logger-&gt;info('The pre update event is triggered');
+
+        //...more logic
+
+    }
+
+    public function onUserPostUpdate(UserEvent $event)
+    {
+        //...more logic
+
+        $this-&gt;logger-&gt;info('The post update event is triggered');
+    }
+
+}</code></pre>
+<blockquote>
+<p>The trait <code>Laminas\EventManager\ListenerAggregateTrait</code> can be used to help implementing <code>DotEventListenerInterface</code>.
+It defines the <code>$listeners</code> property, and <code>detach()</code> logic.</p>
+</blockquote>
+<p>We register the listener in the application config, under the <code>dot-event</code> key:</p>
+<pre class="highlight"><code class="language-php">'dot-event' =&gt; [
+    UserEventListener::class
+]</code></pre>
+<p>Each entry is resolved in the following order:</p>
+<ol>
+<li>If the entry is already an instance of <code>Dot\Event\DotEventListenerInterface</code>, it is used as is.</li>
+<li>If the entry is a string and the container has a service with that name, the service is used. This is the recommended way, and the only way to give a listener constructor dependencies.</li>
+<li>Otherwise, if the entry is the name of an existing class, the class is instantiated without arguments.<blockquote>
+<p>This fallback is <strong>deprecated</strong> and emits an <code>E_USER_DEPRECATED</code> notice. It will be removed in the next major version, so register your listeners in the container.</p>
+</blockquote>
+</li>
+<li>Otherwise, a <code>Dot\Event\Exception\RuntimeException</code> is thrown.</li>
+</ol>
+<p>In every case, the resolved listener must implement <code>Dot\Event\DotEventListenerInterface</code>, otherwise the same exception is thrown. This includes entries that are not strings or listener instances, such as integers or arrays.</p>
+<blockquote>
+<p>Listener instances are convenient in tests or small scripts. In an application that caches its configuration, register listeners by class name and let the container create them, because objects cannot be stored in a cached config file.</p>
+<p>Listeners are created and attached when the <code>EventManager</code> is first resolved from the container, not when an event is triggered. Do not inject <code>EventManagerInterface</code> into a listener's constructor, since that creates a circular dependency.</p>
+</blockquote>
+<p>Every event can be triggered from an <code>Laminas\EventManager\EventManager</code> instance loaded from the container:</p>
+<pre class="highlight"><code class="language-php">class MyService
+{
+    #[Dot\AnnotatedServices\Attribute\Inject(EventManagerInterface::class)]
+    public function __construct(private EventManagerInterface $eventManager) 
+    {
+
+    }
+
+    public function update(User $user)
+    {
+        $this-&gt;eventManager-&gt;triggerEvent(new UserEvent(UserEvent::EVENTS_PRE_UPDATE, params: ['user' =&gt; $user]));
+
+        // ... logic of update
+
+        $this-&gt;eventManager-&gt;triggerEvent(new UserEvent(UserEvent::EVENTS_POST_UPDATE, params: ['user' =&gt; $user]));
+    }
+}
+</code></pre>
+<blockquote>
+<p>To inject classes from the container we use <code>Dot\AnnotatedServices\Attribute\Inject</code> from <code>dot-annotated-services</code> package, but you can use your own logic to get things from the container.</p>
+</blockquote>
+<h2 id="keep-all-in-order">Keep all in order</h2>
+<p>You can attach multiple listeners to the same event but with different logic.</p>
+<p>All listeners are executed in the order in which they are attached. However, you can provide a priority value, and you can influence the order of the execution.</p>
+<ul>
+<li>Higher priority values execute earlier</li>
+<li>Lower (negative) priority values execute later</li>
+</ul>
+<pre class="highlight"><code class="language-php">class UserEventListener implements DotEventListenerInterface
+{
+    use ListenerAggregateTrait;
+
+    #[Dot\AnnotatedServices\Attribute\Inject(Logger::class)]
+    public function __construct(private Logger $logger)
+    {
+    }
+
+    public function attach(EventManagerInterface $events, $priority = 1): void
+    {
+        $this-&gt;listeners[] = $events-&gt;attach(UserEvent::EVENTS_POST_UPDATE, [$this, 'onUserPostUpdateSecond'], 1); // will run second
+        $this-&gt;listeners[] = $events-&gt;attach(UserEvent::EVENTS_POST_UPDATE, [$this, 'onUserPostUpdateFirst'], 2); // will run first
+    }
+
+    // ... callbacks
+
+}</code></pre>
+<p>As you can notice, we attach the same event name to listeners, so once we trigger the event, both callbacks will run one after another.
+But because we provide priority, the second attachment will run first because it has a higher priority.</p>
+<h2 id="short-circuiting-the-execution">Short-circuiting the execution</h2>
+<p>Sometimes you have more listeners to an event, and you may want to stop the execution of the event if something is wrong with one of the listeners.</p>
+<pre class="highlight"><code class="language-php">
+    public function onUserPostUpdateFirst(UserEvent $event)
+    {
+      $event-&gt;stopPropagation();
+    }
+
+    public function onUserPostUpdateSecond(UserEvent $event)
+    {
+        // this will not execute
+    }</code></pre>
+<h2 id="returns">Returns</h2>
+<p>You can return whatever you want in a listener callback.
+All events trigger return an instance of <code>Laminas\EventManager\ResponseCollection</code> so you can have information if the event has stopped, or if event returned some expected object.</p>
+<pre class="highlight"><code class="language-php">class MyService
+{
+    #[Dot\AnnotatedServices\Attribute\Inject(EventManagerInterface::class)]
+    public function __construct(private EventManagerInterface $eventManager) 
+    {
+    }
+
+    public function update(User $user)
+    {
+        /** @var Laminas\EventManager\ResponseCollection $result */
+        $result = $this-&gt;eventManager-&gt;triggerEvent(new UserEvent(UserEvent::EVENTS_POST_UPDATE, params: ['user' =&gt; $user]));
+        $result-&gt;stopped(); // true or false if propagation is stopped
+        $result-&gt;first(); // what the first executed listener has returned
+        $result-&gt;last(); // what the last executed listener has returned
+    }
+}</code></pre>
+<h2 id="exceptions">Exceptions</h2>
+<p>Invalid listener configuration throws <code>Dot\Event\Exception\RuntimeException</code>. It extends <code>\RuntimeException</code> and implements <code>Dot\Event\Exception\ExceptionInterface</code>, so you can catch any of the three.</p>
+
+
+
+
+    <nav>
+    <ul class="list-unstyled page-nav row w-100 mt-5 mb-3 pt-5 pb-3">
+        
+        <li class="col text-nowrap text-md-start">
+            
+                <a rel="prev" class="page-nav__link page-nav__link--prev" href="../configuration/">
+                    <i class="bi bi-chevron-left"></i>
+                    Configuration
+                </a>
+            
+        </li>
+
+        
+        <li class="col text-nowrap text-md-end pe-0">
+            
+                <a rel="next" class="page-nav__link page-nav__link--next" href="../upgrade/">
+                    Upgrading from v4
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            
+        </li>
+    </ul>
+</nav>
+
+
+
+                    
+                </div>
+
+                
+                
+                <div class="col-xl-2 d-none d-xl-block page_toc">
+                    
+    
+
+    
+    
+        <div class="toc">
+            <h6 class="toc__headline">On this page</h6>
+            <ul class="toc__list">
+            
+                <li class="toc__entry">
+                    <a href="#example" class="toc__link nav-link">Example</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#keep-all-in-order" class="toc__link nav-link">Keep all in order</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#short-circuiting-the-execution" class="toc__link nav-link">Short-circuiting the execution</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#returns" class="toc__link nav-link">Returns</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#exceptions" class="toc__link nav-link">Exceptions</a>
+                </li>
+            
+            </ul>
+        </div>
+    
+
+                </div>
+                
+            </div>
+        </div>
+
+        
+        <footer class="dk-home-footer">
+    <div class="dk-home-footer__grid">
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Products</div>
+            <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Resources</div>
+            <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            <a href="https://docs.dotkernel.org/headless-documentation/">Architecture</a>
+            <a href="https://www.dotkernel.com/dotkernel-packages-oss-lifecycle/">Packages Lifecycle</a>
+            <a href="https://docs.dotkernel.org/development/">WSL2 Dev Stack</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">More</div>
+            <a href="https://www.dotkernel.com/">Categories</a>
+            <a href="https://www.dotkernel.com/blog/">Blog</a>
+            <a href="https://github.com/orgs/dotkernel/discussions">Discussion</a>
+            <a href="https://www.dotkernel.com/about/">About</a>
+            <a href="https://www.dotkernel.com/contact/">Contact us</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Follow</div>
+            <a href="https://github.com/dotkernel" target="_blank">GitHub</a>
+            <a href="https://www.dotkernel.com/feed/" target="_blank">Dotkernel RSS Feed</a>
+            <div class="dk-home-footer__note">Open-source tooling supported by JetBrains.</div>
+        </div>
+    </div>
+
+    <div class="dk-home-footer__bottom">
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <div class="flex-grow-1"></div>
+        <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
+    </div>
+</footer>
+
+        <script>
+            let base_url = '../..',
+                project  = "packages",
+                siteName = 'dot-event';
+        </script>
+        
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Search</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form role="form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search in dot-event" id="mkdocs-search-query">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results"></div>
+            </div>
+        </div>
+    </div>
+</div>
+    </body>
+</html>
